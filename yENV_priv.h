@@ -1,7 +1,8 @@
 /*===[[ HEADER GUARD ]]=======================================================*/
-/*·········´·················´················································*/
+/*········´ ´···············guard·´ ´·········································*/
 #ifndef    YENV_priv_guard
-#define    YENV_priv_guard   loaded
+#define    YENV_priv_guard          loaded
+/*········´ ´·····················´ ´·········································*/
 
 
 
@@ -81,8 +82,8 @@
 /*········· ··········· ´·····························´········································*/
 #define     P_VERMAJOR  "1.--, production improvements"
 #define     P_VERMINOR  "1.4-, paring extra abilities into ySCORE and yAUDIT"
-#define     P_VERNUM    "1.4j"
-#define     P_VERTXT    "integrated stdin option into yENV_file handling"
+#define     P_VERNUM    "1.4k"
+#define     P_VERTXT    "small update to yENV_read to handle new-style #ù file headers"
 /*········· ··········· ´·····························´········································*/
 #define     P_PRIORITY  "direct, simple, brief, vigorous, and lucid (h.w. fowler)"
 #define     P_PRINCIPLE "[grow a set] and build your wings on the way down (r. bradbury)"

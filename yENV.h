@@ -1,7 +1,8 @@
 /*===[[ HEADER GUARD ]]=======================================================*/
-/*·········´·················´················································*/
+/*········´ ´···············guard·´ ´·········································*/
 #ifndef    YENV_guard
-#define    YENV_guard        loaded
+#define    YENV_guard               loaded
+/*········´ ´·····················´ ´·········································*/
 
 
 
@@ -42,15 +43,16 @@
 
 
 /*---(standard recturn codes)-------------------*/
-#define     RC_ACK          0
-#define     RC_SKIP         0
-#define     RC_POSITIVE     1
-#define     RC_OVERRIDE     2
-#define     RC_REPAIR       3
-#define     RC_WARNING      4
-#define     RC_FAILED       5
-#define     RC_FATAL        5   /* depricated */
-#define     RC_DONE        99
+#define     RC_ACK            0
+#define     RC_SKIP           0
+#define     RC_POSITIVE       1
+#define     RC_OVERRIDE       2
+#define     RC_REPAIR         3
+#define     RC_WARNING        4
+#define     RC_FAILED         5
+#define     RC_FATAL          5   /* depricated */
+#define     RC_ROLLBACK      86
+#define     RC_DONE          99
 /*---(c_type)-------------------------*/
 #define     YENV_BLOCK       'b'
 #define     YENV_CHAR        'c'
@@ -121,8 +123,8 @@ char*       yENV_peekier            (char a_style, char a_name [LEN_PATH], char 
 /*---(simplifiers)----------*/
 char*       yENV_peek               (char a_name [LEN_PATH], char a_dir);
 char*       yENV_index              (char a_name [LEN_PATH], int n);
-char*       yENV_peek_vis           (char a_name [LEN_PATH], int n);
-char*       yENV_peek_field         (char a_name [LEN_PATH], int n);
+char*       yENV_peek_vis           (char a_name [LEN_PATH], char a_dir);
+char*       yENV_peek_field         (char a_name [LEN_PATH], char a_dir);
 int         yENV_lines              (char a_name [LEN_PATH]);
 char        yENV_reset              (char a_name [LEN_PATH]);
 /*---(debugging)------------*/

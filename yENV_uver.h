@@ -1,7 +1,8 @@
 /*===[[ HEADER GUARD ]]=======================================================*/
-/*·········´·················´················································*/
+/*········´ ´···············guard·´ ´·········································*/
 #ifndef    YENV_uver_guard
-#define    YENV_uver_guard   loaded
+#define    YENV_uver_guard          loaded
+/*········´ ´·····················´ ´·········································*/
 
 
 
@@ -36,11 +37,11 @@
 
 
 
-/*===[[ START ]]==============================================================*/
-#include    "yLOG_solo.h"
-#include    "yLOG_uver.h"
-
-#include    "yENV_solo.h"
+/*·········´·········headers·´················································*/
+#include   "yLOG_solo.h"
+#include   "yLOG_uver.h"
+#include   "yENV_solo.h"
+/*·········´·················´················································*/
 
 
 
@@ -490,6 +491,9 @@ yenv_uread              (FILE *a_file, short a_max, char r_recd [LEN_RECD], shor
       }
       if (r_recd [0] == '#') {
          switch (r_recd [1]) {
+         case ']' :
+            DEBUG_YENV   yLOG_note    ("allowing file header data");
+            break;
          case '>' :
             DEBUG_MENV   yLOG_note    ("allowing koios-style saved comments");
             break;

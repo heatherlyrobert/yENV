@@ -1,6 +1,8 @@
-/*===[[ START ]]==============================================================*/
+/*============================[[    beg-code    ]]============================*/
+/*········´ ´·············headers·´ ´·········································*/
 #include    "yENV.h"
 #include    "yENV_priv.h"
+/*········´ ´·····················´ ´·········································*/
 
 
 
@@ -337,6 +339,8 @@ yenv_file__skip         (char a_recd [LEN_RECD], char c_empty, char c_comment, c
       else if (strncmp (a_recd, "## END-OF-FILE"  , 12) == 0)   x_eof  = 'y';
       else if (strncmp (a_recd, "# end-of-file"   , 12) == 0)   x_eof  = 'y';
       else if (strncmp (a_recd, "## end-of-file"  , 12) == 0)   x_eof  = 'y';
+      else if (strncmp (a_recd, "# end-of-data"   , 12) == 0)   x_eof  = 'y';
+      else if (strncmp (a_recd, "## end-of-data"  , 12) == 0)   x_eof  = 'y';
       else if (strncmp (a_recd, "# done, finito"  , 12) == 0)   x_eof  = 'y';
       else if (strncmp (a_recd, "## done, finito" , 12) == 0)   x_eof  = 'y';
       DEBUG_YENV   yLOG_char    ("x_eof"     , x_eof);
@@ -363,21 +367,29 @@ yenv_file__skip         (char a_recd [LEN_RECD], char c_empty, char c_comment, c
    }
    /*---(check comments)-----------------*/
    DEBUG_YENV   yLOG_char    ("c_comment" , c_comment);
+   x_2nd = a_recd [1];
+   DEBUG_YENV   yLOG_char    ("x_2nd"     , x_2nd);
    if (x_1st == '#')  {
       if (c_comment == 'Y') {
          DEBUG_YENV   yLOG_note    ("set to RETURN all forms of comments");
-         x_skip = '-';
       } else if (c_comment == 'y') {
          DEBUG_YENV   yLOG_note    ("set to SELECTIVELY show comments");
-         x_2nd = a_recd [1];
-         DEBUG_YENV   yLOG_char    ("x_2nd"     , x_2nd);
+         if (x_2nd != 0 && strchr (YSTR_GREEK, x_2nd) != NULL)  x_2nd = 'ê';
          switch (x_2nd) {
-         case '>' :
-            DEBUG_YENV   yLOG_note    ("allowing koios-style saved comments");
+         case 'ê' : case ']' :
+            DEBUG_YENV   yLOG_note    ("allowing file header data");
+            x_skip = '-';
+            break;
+         case '+' :
+            DEBUG_YENV   yLOG_note    ("allowing run-time configuration");
             x_skip = '-';
             break;
          case '@' :
             DEBUG_YENV   yLOG_note    ("allowing gyges-style exim configuraton");
+            x_skip = '-';
+            break;
+         case '>' :
+            DEBUG_YENV   yLOG_note    ("allowing koios-style saved comments");
             x_skip = '-';
             break;
          default  :
@@ -451,16 +463,16 @@ yENV_read               (FILE *a_file, char c_empty, char c_comment, char c_leof
    /*---(rotate)-------------------------*/
    strlcpy (x_prev, b_curr, LEN_RECD);
    DEBUG_YENV   yLOG_info    ("x_prev"    , x_prev);
-   /*---(check end-of-file)--------------*/
-   rc = yenv_file__eof (a_file);
-   --rce;  if (rc == RC_DONE) {
-      DEBUG_YENV   yLOG_note    ("already at end-of-file");
-      if (b_curr   != NULL)  strlcpy (b_curr, "", LEN_RECD);
-      DEBUG_YENV   yLOG_exitr   (__FUNCTION__, rce);
-      return rce;
-   }
    /*---(read)------------------------*/
    --rce;  while (1) {
+      /*---(check end-of-file)--------------*/
+      rc = yenv_file__eof (a_file);
+      --rce;  if (rc == RC_DONE) {
+         DEBUG_YENV   yLOG_note    ("already at end-of-file");
+         if (b_curr   != NULL)  strlcpy (b_curr, "", LEN_RECD);
+         DEBUG_YENV   yLOG_exitr   (__FUNCTION__, rce);
+         return rce;
+      }
       /*---(get text)-----------------*/
       if (a_file != stdin)  fgets  (x_recd, LEN_RECD, a_file);
       else                  yENV_stdin_fgets (x_recd);

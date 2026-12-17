@@ -1,6 +1,8 @@
-/*===[[ START ]]==============================================================*/
+/*============================[[    beg-code    ]]============================*/
+/*········´ ´·············headers·´ ´·········································*/
 #include    "yENV.h"
 #include    "yENV_priv.h"
+/*········´ ´·····················´ ´·········································*/
 
 
 
@@ -149,8 +151,8 @@ int   yENV_lines        (char a_name [LEN_PATH])             { int c = 0; yENV_p
 
 char* yENV_peek         (char a_name [LEN_PATH], char a_dir) { return yENV_peekier ('-', a_name, a_dir, 0, NULL); }
 char* yENV_index        (char a_name [LEN_PATH], int n)      { return yENV_peekier ('-', a_name, 0    , n, NULL); }
-char* yENV_peek_vis     (char a_name [LEN_PATH], int n)      { return yENV_peekier ('v', a_name, 0    , n, NULL); }
-char* yENV_peek_field   (char a_name [LEN_PATH], int n)      { return yENV_peekier ('f', a_name, 0    , n, NULL); }
+char* yENV_peek_vis     (char a_name [LEN_PATH], char a_dir) { return yENV_peekier ('v', a_name, a_dir, 0, NULL); }
+char* yENV_peek_field   (char a_name [LEN_PATH], char a_dir) { return yENV_peekier ('f', a_name, a_dir, 0, NULL); }
 
 char  yENV_reset        (char a_name [LEN_PATH])             { yENV_peekier ('-', a_name, YDLST_RESET, 0, NULL); return 0; }
 
