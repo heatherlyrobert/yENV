@@ -82,8 +82,8 @@
 /*········· ··········· ´·····························´········································*/
 #define     P_VERMAJOR  "1.--, production improvements"
 #define     P_VERMINOR  "1.4-, paring extra abilities into ySCORE and yAUDIT"
-#define     P_VERNUM    "1.4l"
-#define     P_VERTXT    "more variations on yENV_beg and yENV_end for program timing"
+#define     P_VERNUM    "1.4m"
+#define     P_VERTXT    "had forgot to include yENV_memory.c in past uploads :("
 /*········· ··········· ´·····························´········································*/
 #define     P_PRIORITY  "direct, simple, brief, vigorous, and lucid (h.w. fowler)"
 #define     P_PRINCIPLE "[grow a set] and build your wings on the way down (r. bradbury)"
