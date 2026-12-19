@@ -82,8 +82,8 @@
 /*········· ··········· ´·····························´········································*/
 #define     P_VERMAJOR  "1.--, production improvements"
 #define     P_VERMINOR  "1.4-, paring extra abilities into ySCORE and yAUDIT"
-#define     P_VERNUM    "1.4k"
-#define     P_VERTXT    "small update to yENV_read to handle new-style #ù file headers"
+#define     P_VERNUM    "1.4l"
+#define     P_VERTXT    "more variations on yENV_beg and yENV_end for program timing"
 /*········· ··········· ´·····························´········································*/
 #define     P_PRIORITY  "direct, simple, brief, vigorous, and lucid (h.w. fowler)"
 #define     P_PRINCIPLE "[grow a set] and build your wings on the way down (r. bradbury)"
@@ -239,7 +239,7 @@ extern char  g_print   [LEN_RECD];
 
 /*===[[ yENV_base.c ]]========================================================*/
 /*········· ´······················ ´·········································*/
-llong       yenv_now                (char a_type);
+llong       yenv_now                (char a_endpoint, char a_detail);
 
 
 

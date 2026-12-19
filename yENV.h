@@ -112,6 +112,12 @@ char        yENV_whoami             (int *r_pid, int *r_ppid, int *r_uid, int *r
 char        yENV_project            (char r_whoami [LEN_LABEL]);
 llong       yENV_beg                (void);
 llong       yENV_end                (void);
+llong       yENV_mbeg               (void);
+llong       yENV_mend               (void);
+llong       yENV_ubeg               (void);
+llong       yENV_uend               (void);
+llong       yENV_nbeg               (void);
+llong       yENV_nend               (void);
 /*········· ´······················ ´·········································*/
 
 

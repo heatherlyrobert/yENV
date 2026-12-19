@@ -190,8 +190,8 @@ yENV_project            (char r_whoami [LEN_LABEL])
    return 0;
 }
 
-llong        /*-> duration in milliseconds -----------------------------------*/
-yenv_now                (char a_type)
+llong
+yenv_now                (char a_endpoint, char a_detail)
 {
    /*---(locals)-------------------------*/
    char        rce         = -10;
@@ -205,19 +205,53 @@ yenv_now                (char a_type)
    /*---(current time)-------------------*/
    clock_gettime (CLOCK_MONOTONIC, &t);
    /*---(convert to millisec)------------*/
-   a += (llong) t.tv_sec  * 1000;
-   a += (llong) t.tv_nsec / 1000000;
+   DEBUG_YENV  yLOG_char    ("a_detail"  , a_detail);
+   --rce;  switch (a_detail) {
+   case 'm' :
+      a += (llong) t.tv_sec  * 1000;
+      a += (llong) t.tv_nsec / 1000000;
+      break;
+   case 'u' :
+      a += (llong) t.tv_sec  * 1000000;
+      a += (llong) t.tv_nsec / 1000;
+      break;
+   case 'n' :
+      a += (llong) t.tv_sec  * 1000000000;
+      a += (llong) t.tv_nsec;
+      break;
+   default  :
+      DEBUG_YENV  yLOG_exitr   (__FUNCTION__, rce);
+      return rce;
+   }
    /*---(handle stage)-------------------*/
-   switch (a_type) {
-   case 'b'  :  s_beg = a;                          break;
-   case 'e'  :  x_end = a;  x_dur = x_end - s_beg;  break;
+   DEBUG_YENV  yLOG_char    ("a_endpoint", a_endpoint);
+   switch (a_endpoint) {
+   case 'b'  :
+      s_beg = a;
+      break;
+   case 'e'  :
+      x_end = a;
+      x_dur = x_end - s_beg;
+      break;
+   default   :
+      DEBUG_YENV  yLOG_exitr   (__FUNCTION__, rce);
+      return rce;
    }
    /*---(complete)-----------------------*/
    DEBUG_YENV  yLOG_exit    (__FUNCTION__);
    return x_dur;
 }
 
-llong yENV_beg       (void) { return yenv_now ('b'); }
-llong yENV_end       (void) { return yenv_now ('e'); }
+llong yENV_beg       (void) { return yenv_now ('b', 'm'); }
+llong yENV_end       (void) { return yenv_now ('e', 'm'); }
+
+llong yENV_mbeg      (void) { return yenv_now ('b', 'm'); }
+llong yENV_mend      (void) { return yenv_now ('e', 'm'); }
+
+llong yENV_ubeg      (void) { return yenv_now ('b', 'u'); }
+llong yENV_uend      (void) { return yenv_now ('e', 'u'); }
+
+llong yENV_nbeg      (void) { return yenv_now ('b', 'n'); }
+llong yENV_nend      (void) { return yenv_now ('e', 'n'); }
 
 
